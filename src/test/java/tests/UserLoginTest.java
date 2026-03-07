@@ -1,5 +1,6 @@
 package tests;
 
+import base.BaseTest;
 import config.Config;
 import model.LoginRequest;
 import model.User;
@@ -9,19 +10,10 @@ import utils.FakerData;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 
-public class UserLoginTest {
+public class UserLoginTest extends BaseTest {
 
     String token;
 
-    @AfterEach
-    public void cleanup() {
-        if (token != null) {
-            given()
-                    .baseUri(Config.BASE_URL)
-                    .header("Authorization", token)
-                    .delete("/auth/user");
-        }
-    }
 
     @Test
     public void loginValidUser() {

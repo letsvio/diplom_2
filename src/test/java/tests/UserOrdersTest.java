@@ -1,5 +1,6 @@
 package tests;
 
+import base.BaseTest;
 import config.Config;
 import model.*;
 import org.junit.jupiter.api.*;
@@ -8,7 +9,7 @@ import utils.FakerData;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 
-public class UserOrdersTest {
+public class UserOrdersTest extends BaseTest {
 
     String token;
 
@@ -31,13 +32,6 @@ public class UserOrdersTest {
                 .extract().path("accessToken");
     }
 
-    @AfterEach
-    public void cleanup() {
-        given()
-                .baseUri(Config.BASE_URL)
-                .header("Authorization", token)
-                .delete("/auth/user");
-    }
 
     @Test
     public void getOrdersWithAuth() {

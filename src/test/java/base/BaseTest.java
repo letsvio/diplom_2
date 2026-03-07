@@ -2,6 +2,7 @@ package base;
 
 import config.Config;
 import io.restassured.RestAssured;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 
 import static io.restassured.RestAssured.given;
@@ -14,6 +15,8 @@ public class BaseTest {
         RestAssured.useRelaxedHTTPSValidation();
         waitForApi();
     }
+
+    String token;
 
     private static void waitForApi() {
         int attempts = 0;
@@ -35,5 +38,15 @@ public class BaseTest {
         }
 
         throw new RuntimeException("API недоступен после 10 попыток");
+    }
+
+    @AfterEach
+    public void cleanup() {
+        if (token != null) {
+            given()
+                    .baseUri(Config.BASE_URL)
+                    .header("Authorization", token)
+                    .delete("/auth/user");
+        }
     }
 }

@@ -1,7 +1,10 @@
 package tests;
 
+import base.BaseTest;
 import config.Config;
+import io.restassured.http.ContentType;
 import model.*;
+import org.apache.http.HttpStatus;
 import org.junit.jupiter.api.*;
 import utils.FakerData;
 
@@ -10,7 +13,7 @@ import java.util.List;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
-public class OrderCreateTest {
+public class OrderCreateTest extends BaseTest {
 
     String token;
     List<String> ingredients;
@@ -41,13 +44,6 @@ public class OrderCreateTest {
                 .extract().path("accessToken");
     }
 
-    @AfterEach
-    public void cleanup() {
-        given()
-                .baseUri(Config.BASE_URL)
-                .header("Authorization", token)
-                .delete("/auth/user");
-    }
 
     @Test
     public void createOrderWithAuth() {
@@ -58,7 +54,7 @@ public class OrderCreateTest {
                 .body(new OrderRequest(List.of(ingredients.get(0))))
                 .post("/orders")
                 .then()
-                .statusCode(200)
+                .statusCode(HttpStatus.SC_OK)
                 .body("success", equalTo(true));
     }
 
@@ -66,11 +62,12 @@ public class OrderCreateTest {
     public void createOrderWithoutAuth() {
         given()
                 .baseUri(Config.BASE_URL)
-                .header("Content-Type", "application/json")
+                .contentType(ContentType.JSON)
                 .body(new OrderRequest(List.of(ingredients.get(0))))
+                .when()
                 .post("/orders")
                 .then()
-                .statusCode(200)
+                .statusCode(HttpStatus.SC_OK)
                 .body("success", equalTo(true));
     }
 

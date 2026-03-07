@@ -1,5 +1,6 @@
 package tests;
 
+import base.BaseTest;
 import config.Config;
 import model.User;
 import org.junit.jupiter.api.*;
@@ -8,19 +9,10 @@ import utils.FakerData;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 
-public class UserCreateTest {
+public class UserCreateTest extends BaseTest {
 
     String token;
 
-    @AfterEach
-    public void cleanup() {
-        if (token != null) {
-            given()
-                    .baseUri(Config.BASE_URL)
-                    .header("Authorization", token)
-                    .delete("/auth/user");
-        }
-    }
 
     @Test
     public void createUniqueUser() {

@@ -1,5 +1,6 @@
 package tests;
 
+import base.BaseTest;
 import config.Config;
 import model.LoginRequest;
 import model.User;
@@ -9,7 +10,7 @@ import utils.FakerData;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 
-public class UserUpdateTest {
+public class UserUpdateTest extends BaseTest {
 
     String token;
 
@@ -30,14 +31,6 @@ public class UserUpdateTest {
                 .post("/auth/login")
                 .then()
                 .extract().path("accessToken");
-    }
-
-    @AfterEach
-    public void cleanup() {
-        given()
-                .baseUri(Config.BASE_URL)
-                .header("Authorization", token)
-                .delete("/auth/user");
     }
 
     @Test
